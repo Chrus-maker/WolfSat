@@ -204,7 +204,7 @@ return {
 1.0f, 5.0f, 2.0f),
     std::make_unique<juce::AudioParameterFloat>(
        juce::ParameterID{"volumeknob"}, "Volume",
-0.f, 20.0f, 2.0f),
+1.f, 5.0f, 2.0f),
     std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"play"}, "Bypass", true)
 
 };
