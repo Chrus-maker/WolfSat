@@ -29,7 +29,6 @@ CPMAddPackage(
 
 juce_add_binary_data(PluginAssets
         SOURCES
-        Source/tyler.jpg
         Source/Image_background.jpg
         Source/flowerbackground.jpg
         Source/Wolf_Remodel.png
