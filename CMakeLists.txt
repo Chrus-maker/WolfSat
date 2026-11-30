@@ -55,8 +55,6 @@ set(SourceFiles
         Source/Background.h
         Source/Saturation.cpp
         Source/Saturation.h
-        Source/WolfSatText.cpp
-        Source/WolfSatText.h
 
 )
 

@@ -7,7 +7,7 @@
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <BinaryData.h>
 
-#include "WolfSatText.h"
+
 
 
 class OtherLookAndFeel : public juce::LookAndFeel_V4 {
