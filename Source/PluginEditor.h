@@ -72,15 +72,15 @@ public:
 private:
  //created an object in the editor
     TylerPicture square;
-    juce::Slider gain_Slider;
+    juce::Slider volume_slider;
     juce::Slider drive_Slider;
     juce::ToggleButton TylerButton;
     Trashwang trashwang;
     OtherLookAndFeel otherLookAndFeel;
     Background background;
     juce::TextButton ImageButton;
-    juce::Label VolumeLabel{"VolumeLabel", "Volume"};
-    juce::Label DriveLabel{"gainLabel", "Drive"};
+    juce::Label VolumeLabel{"VolumeLabel", "Drive"};
+    juce::Label DriveLabel{"gainLabel", "Volume"};
     juce::Label companyLabel{"companyLabel", "Krisp Sounds"};
 
 
@@ -89,12 +89,7 @@ private:
         square.Imagestate(highdrive);
         background.BackgroundState(highdrive);
 
-        if (drive_Slider.getValue() > 10) {
-            for (float i = 0; i < drive_Slider.getValue(); i = i + 2) {
-                background.contrast++;
 
-            }
-        }
 
 
     }
@@ -104,6 +99,7 @@ private:
 
     juce::AudioProcessorValueTreeState::SliderAttachment gainSliderAttachtment;
     juce::AudioProcessorValueTreeState::SliderAttachment driveSliderAttachment;
+    juce::AudioProcessorValueTreeState::SliderAttachment amplitudSliderAttachment;
     juce::AudioProcessorValueTreeState::ButtonAttachment playButtonAttachment;
 
     JUCE_DECLARE_NON_COPYABLE_WITH_LEAK_DETECTOR (AudioPluginAudioProcessorEditor)

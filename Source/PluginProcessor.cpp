@@ -129,6 +129,7 @@ void AudioPluginAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
     juce::ignoreUnused (midiMessages);
 
     juce::ScopedNoDenormals noDenormals;
+
     auto totalNumInputChannels  = getTotalNumInputChannels();
     auto totalNumOutputChannels = getTotalNumOutputChannels();
     const int numSamples = buffer.getNumSamples();
@@ -139,19 +140,30 @@ void AudioPluginAudioProcessor::processBlock (juce::AudioBuffer<float>& buffer,
         buffer.clear (i, 0, buffer.getNumSamples());
 
 
+
     for (int channel = 0; channel < totalNumInputChannels; ++channel) {
+
         auto* channelData = buffer.getWritePointer (channel);
+
         for (int sample = 0; sample < numSamples; ++sample) {
+
             channelData[sample] = saturtioneffect.processSample(channelData[sample]);
+
         }
+
 
         juce::ignoreUnused (channelData);
 
         float gain = state.getRawParameterValue("gainknob")->load();
-        float drive = state.getRawParameterValue("volumeknob")->load();
+        float drive = state.getRawParameterValue("driveknob")->load();
+        float amplitude = state.getRawParameterValue("amplitudeknob")->load();
         bool shouldbeplaying = static_cast<bool>(state.getRawParameterValue("play")->load());
         saturtioneffect.setDrive(drive);
         saturtioneffect.setGain(gain);
+        saturtioneffect.setAmplitude(amplitude);
+
+
+
 
         //saturtioneffect.setDrive(shouldbeplaying ? 2.0f : 0.0f);
 
@@ -201,10 +213,16 @@ juce::AudioProcessorValueTreeState::ParameterLayout AudioPluginAudioProcessor::c
 return {
     std::make_unique<juce::AudioParameterFloat>(
         juce::ParameterID{"gainknob"}, "Gain",
-1.0f, 5.0f, 2.0f),
+1.0f, 20.0f, 2.0f),
+
     std::make_unique<juce::AudioParameterFloat>(
-       juce::ParameterID{"volumeknob"}, "Volume",
-1.f, 5.0f, 2.0f),
+        juce::ParameterID{"amplitudeknob"}, "Amplitude",
+        0.0f, 10.0f,2.0f),
+
+    std::make_unique<juce::AudioParameterFloat>(
+       juce::ParameterID{"driveknob"}, "Volume",
+1.f, 12.0f, 2.0f),
+
     std::make_unique<juce::AudioParameterBool>(juce::ParameterID{"play"}, "Bypass", true)
 
 };

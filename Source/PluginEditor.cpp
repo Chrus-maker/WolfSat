@@ -9,8 +9,9 @@ using namespace std::chrono_literals;
 // Decribes the look of the plugin
 //==============================================================================
 AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAudioProcessor& p)
-    : AudioProcessorEditor (&p), processorRef (p), gainSliderAttachtment(processorRef.getState(), "gainknob", gain_Slider),
-    driveSliderAttachment(processorRef.getState(), "volumeknob", drive_Slider),
+    : AudioProcessorEditor (&p), processorRef (p), gainSliderAttachtment(processorRef.getState(), "gainknob", drive_Slider),
+    driveSliderAttachment(processorRef.getState(), "driveknob", drive_Slider),
+    amplitudSliderAttachment(processorRef.getState(), "amplitudeknob", volume_slider),
     playButtonAttachment(processorRef.getState(), "play", ImageButton)
 {
 
@@ -30,14 +31,14 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
     addAndMakeVisible(square);
     addAndMakeVisible(trashwang);
     addAndMakeVisible(drive_Slider);
-    addAndMakeVisible(gain_Slider);
+    addAndMakeVisible(volume_slider);
     addAndMakeVisible(background);
     addAndMakeVisible(ImageButton);
     addAndMakeVisible(VolumeLabel);
     addAndMakeVisible(DriveLabel);
     addAndMakeVisible(companyLabel);
 
-    gain_Slider.setLookAndFeel(&otherLookAndFeel);
+    volume_slider.setLookAndFeel(&otherLookAndFeel);
     drive_Slider.setLookAndFeel(&otherLookAndFeel);
 
     getLookAndFeel().setColour(juce::Slider::thumbColourId, juce::Colours::purple);
@@ -52,11 +53,11 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
     VolumeLabel.setJustificationType(juce::Justification::centred);
     DriveLabel.setJustificationType(juce::Justification::centred);
     companyLabel.setJustificationType(juce::Justification::centred);
-    gain_Slider.setMouseDragSensitivity(1000);
-    gain_Slider.setSliderStyle (juce::Slider::SliderStyle::Rotary);
-    gain_Slider.setNumDecimalPlacesToDisplay(0);
+    volume_slider.setMouseDragSensitivity(1000);
+    volume_slider.setSliderStyle (juce::Slider::SliderStyle::Rotary);
+    volume_slider.setNumDecimalPlacesToDisplay(0);
     drive_Slider.setSliderStyle (juce::Slider::SliderStyle::Rotary);
-    gain_Slider.setNumDecimalPlacesToDisplay(0);
+    volume_slider.setNumDecimalPlacesToDisplay(0);
 
 
     VolumeLabel.setColour(juce::Label::textColourId, juce::Colours::cornflowerblue);
@@ -78,8 +79,8 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
 
     ImageButton.setColour(juce::TextButton::ColourIds::buttonOnColourId, juce::Colours::orangered);
     ImageButton.setColour(juce::TextButton::ColourIds::buttonColourId, juce::Colour(53,124,241));
-    gain_Slider.setColour(juce::Slider::textBoxOutlineColourId, juce::Colour(255,255,255) );
-    gain_Slider.setTextValueSuffix("");
+    volume_slider.setColour(juce::Slider::textBoxOutlineColourId, juce::Colour(255,255,255) );
+    volume_slider.setTextValueSuffix("");
 
     ImageButton.onClick=[this]() {
       //change the state of the button when clicked
@@ -88,9 +89,9 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
         ImageButton.setButtonText(isPlaying ? "FlowerBoy" : "Wolf");
     };
 
-    gain_Slider.setColour(3,juce::Colours::red);
+    volume_slider.setColour(3,juce::Colours::red);
     background.toBack();
-    gain_Slider.setTextBoxStyle(juce::Slider::TextBoxBelow, true,100,50);
+    volume_slider.setTextBoxStyle(juce::Slider::TextBoxBelow, true,100,50);
 
 
 
@@ -120,7 +121,7 @@ void AudioPluginAudioProcessorEditor::resized()
     auto height = getHeight();
     auto width = getWidth();
 
-    gain_Slider.setBounds(width/16,height/1.8,160,150);
+    volume_slider.setBounds(width/16,height/1.8,160,150);
     drive_Slider.setBounds(width/2,height/1.8,160,150);
 
     square.setBounds(100,50,200,200); // picture
@@ -132,8 +133,8 @@ void AudioPluginAudioProcessorEditor::resized()
     std::cout << height << std::endl;
     std::cout << width << std::endl;
 
-    gain_Slider.setColour(30,juce::Colours::red);
-    gain_Slider.setTextBoxStyle(juce::Slider::TextEntryBoxPosition::NoTextBox,
+    volume_slider.setColour(30,juce::Colours::red);
+    volume_slider.setTextBoxStyle(juce::Slider::TextEntryBoxPosition::NoTextBox,
     FALSE, 70,50);
     drive_Slider.setTextBoxStyle(juce::Slider::TextEntryBoxPosition::NoTextBox,
 FALSE, 80,50);

@@ -19,11 +19,13 @@ public:
 
     void setDrive(float newDrive){drive = newDrive;}
     void setGain(float newGain){gain = newGain;}
+    void setAmplitude(float newAmplitude){amplitude = newAmplitude;}
 
     std::vector<float> currentTime;
     private:
     float drive = 2.0f;
     float gain = 3.7f;
+    float amplitude = 2.0f;
 
 
 

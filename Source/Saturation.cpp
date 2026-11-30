@@ -15,8 +15,12 @@ float Saturation::processSample(float inputSample) {
     float driven = inputSample * drive;
     
     float clipped = std::tanh(driven);
-    return clipped * gain;
+    return (clipped/gain) * amplitude;
+
+
 }
+
+
 
 // void Saturation::setDrive(float newDrive) {
 //     drive = newDrive;
