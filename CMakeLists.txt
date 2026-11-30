@@ -29,11 +29,11 @@ CPMAddPackage(
 
 juce_add_binary_data(PluginAssets
         SOURCES
-        Source/Image_background.jpg
-        Source/flowerbackground.jpg
-        Source/Wolf_Remodel.png
+        Source/ColorImages/Image_background.jpg
+        Source/ColorImages/flowerbackground.jpg
+        Source/ColorImages/Wolf_Remodel.png
 
-        Source/boy_Remodel.png
+        Source/ColorImages/boy_Remodel.png
         Source/TextImages/DriveText.png
         Source/TextImages/SatText.png
         Source/TextImages/VolumeText.png
@@ -48,8 +48,6 @@ set(SourceFiles
         Source/PluginProcessor.h
         Source/TylerPicture.cpp
         Source/TylerPicture.h
-        Source/Trashwang.cpp
-        Source/Trashwang.h
         Source/Background.cpp
         Source/Background.h
         Source/Saturation.cpp

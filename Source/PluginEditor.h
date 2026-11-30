@@ -3,7 +3,7 @@
 #include "Background.h"
 #include "PluginProcessor.h"
 #include "TylerPicture.h"
-#include "Trashwang.h"
+
 #include <juce_gui_basics/juce_gui_basics.h>
 #include <BinaryData.h>
 
@@ -58,15 +58,7 @@ public:
 };
 
 
-class DriveText : public juce::Component {
-    public:
-    juce::Image drivetext;
-    void paint (juce::Graphics& g) override {
-        const auto text = juce::ImageCache::getFromMemory(BinaryData::DriveText_png, BinaryData::DriveText_pngSize);
-        g.drawImageWithin(text,0, 0, getWidth(), getHeight(), juce::RectanglePlacement::centred);
-    }
 
-};
 class SatText : public juce::Component {
 public:
     juce::Image sattext;
@@ -76,15 +68,7 @@ public:
     }
 
 };
-class VolumeText : public juce::Component {
-public:
-    juce::Image volumetext;
-    void paint (juce::Graphics& g) override {
-        const auto text = juce::ImageCache::getFromMemory(BinaryData::VolumeText_png, BinaryData::VolumeText_pngSize);
-        g.drawImageWithin(text,0, 0, getWidth(), getHeight(), juce::RectanglePlacement::centred);
-    }
 
-};
 class WolfText : public juce::Component {
 public:
     juce::Image Wolftext;
@@ -112,16 +96,11 @@ private:
     juce::Slider volume_slider;
     juce::Slider drive_Slider;
     juce::ToggleButton TylerButton;
-    Trashwang trashwang;
     OtherLookAndFeel otherLookAndFeel;
     Background background;
-    DriveText EightbitDriveText;
     SatText EightbitSatText;
-    VolumeText EightbitVolumeText;
     WolfText EightbitWolfText;
-
     juce::TextButton ImageButton;
-
     juce::Label VolumeLabel{"VolumeLabel", "Drive"};
     juce::Label DriveLabel{"gainLabel", "Volume"};
     juce::Label companyLabel{"companyLabel", "Krisp Sounds"};

@@ -29,7 +29,7 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
 
 
     addAndMakeVisible(square);
-    addAndMakeVisible(trashwang);
+
     addAndMakeVisible(drive_Slider);
     addAndMakeVisible(volume_slider);
     addAndMakeVisible(background);
@@ -134,8 +134,8 @@ void AudioPluginAudioProcessorEditor::resized()
     background.setBounds (getLocalBounds());
     EightbitWolfText.setBounds(-40, 50,200, 200);
     EightbitSatText.setBounds(250,50,200, 200);
-    trashwang.setBounds (90, 190, 200, 200);
 
+//190
     std::cout << height << std::endl;
     std::cout << width << std::endl;
 
