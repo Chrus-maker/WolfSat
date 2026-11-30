@@ -37,6 +37,11 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
     addAndMakeVisible(VolumeLabel);
     addAndMakeVisible(DriveLabel);
     addAndMakeVisible(companyLabel);
+   // addAndMakeVisible(EightbitDriveText);
+   // addAndMakeVisible(EightbitVolumeText);
+    addAndMakeVisible(EightbitSatText);
+    addAndMakeVisible(EightbitWolfText);
+
 
     volume_slider.setLookAndFeel(&otherLookAndFeel);
     drive_Slider.setLookAndFeel(&otherLookAndFeel);
@@ -124,10 +129,11 @@ void AudioPluginAudioProcessorEditor::resized()
     volume_slider.setBounds(width/16,height/1.8,160,150);
     drive_Slider.setBounds(width/2,height/1.8,160,150);
 
-    square.setBounds(100,50,200,200); // picture
+    square.setBounds(110,50,200,200); // picture
 
     background.setBounds (getLocalBounds());
-
+    EightbitWolfText.setBounds(-40, 50,200, 200);
+    EightbitSatText.setBounds(250,50,200, 200);
     trashwang.setBounds (90, 190, 200, 200);
 
     std::cout << height << std::endl;
@@ -141,6 +147,8 @@ FALSE, 80,50);
 
     ImageButton.setBounds(getWidth() / 2 - 50, 550, 100, 20);
 
+   // EightbitDriveText.setBounds(width/2.5, static_cast<int>(height/3.3), 250, 250);
+   // EightbitVolumeText.setBounds(-20, static_cast<int>(height/3.3), 250, 250);
     VolumeLabel.setBounds(width/2, height/2, 150, 20);
     DriveLabel.setBounds(width/16, height/2, 150, 20);
 

@@ -35,7 +35,10 @@ juce_add_binary_data(PluginAssets
         Source/Wolf_Remodel.png
 
         Source/boy_Remodel.png
-
+        Source/TextImages/DriveText.png
+        Source/TextImages/SatText.png
+        Source/TextImages/VolumeText.png
+        Source/TextImages/WolfText.png
 )
 
 # Make sure you include any new source files here
@@ -52,6 +55,8 @@ set(SourceFiles
         Source/Background.h
         Source/Saturation.cpp
         Source/Saturation.h
+        Source/WolfSatText.cpp
+        Source/WolfSatText.h
 
 )
 
