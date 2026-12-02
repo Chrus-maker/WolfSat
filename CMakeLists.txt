@@ -32,12 +32,17 @@ juce_add_binary_data(PluginAssets
         Source/ColorImages/Image_background.jpg
         Source/ColorImages/flowerbackground.jpg
         Source/ColorImages/Wolf_Remodel.png
-
         Source/ColorImages/boy_Remodel.png
         Source/TextImages/DriveText.png
         Source/TextImages/SatText.png
         Source/TextImages/VolumeText.png
         Source/TextImages/WolfText.png
+        Source/ColorImages/IgorFace.png
+        Source/ColorImages/Chrome_cover.png
+        Source/ColorImages/CMIYGL_cover.png
+        Source/ColorImages/CMIYGLbackground.jpg
+
+
 )
 
 # Make sure you include any new source files here

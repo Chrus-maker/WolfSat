@@ -3,6 +3,7 @@
 #include <list>
 #include "juce_graphics/drawables/lunasvg/plutovg/source/plutovg-ft-types.h"
 #include "juce_osc/osc/juce_OSCTypes.h"
+#include "public.sdk/source/vst/moduleinfo/jsoncxx.h"
 
 using namespace std::chrono_literals;
 
@@ -12,7 +13,7 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
     : AudioProcessorEditor (&p), processorRef (p), gainSliderAttachtment(processorRef.getState(), "gainknob", drive_Slider),
     driveSliderAttachment(processorRef.getState(), "driveknob", drive_Slider),
     amplitudSliderAttachment(processorRef.getState(), "amplitudeknob", volume_slider),
-    playButtonAttachment(processorRef.getState(), "play", ImageButton)
+    playButtonAttachment(processorRef.getState(), "play", flower_image_button_)
 {
 
 
@@ -21,8 +22,7 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
     startTimer(100);
     // Make sure that before the constructor has finished, you've set the
     // editor's size to whatever you need it to be.
-    //
-    // clock.startTimer(1000000);
+
 
 
 
@@ -33,7 +33,7 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
     addAndMakeVisible(drive_Slider);
     addAndMakeVisible(volume_slider);
     addAndMakeVisible(background);
-    addAndMakeVisible(ImageButton);
+    addAndMakeVisible(flower_image_button_);
     addAndMakeVisible(VolumeLabel);
     addAndMakeVisible(DriveLabel);
     addAndMakeVisible(companyLabel);
@@ -41,6 +41,10 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
    // addAndMakeVisible(EightbitVolumeText);
     addAndMakeVisible(EightbitSatText);
     addAndMakeVisible(EightbitWolfText);
+    addAndMakeVisible(igor_image_button_);
+    addAndMakeVisible(chrome_image_button_);
+    addAndMakeVisible(CMIYGL_image_button_);
+
 
 
     volume_slider.setLookAndFeel(&otherLookAndFeel);
@@ -78,21 +82,134 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
 
 
 
-    ImageButton.setButtonText("Flowerboy");
-    ImageButton.setToggleState(true, juce::NotificationType::dontSendNotification);
-    ImageButton.setClickingTogglesState(true);
+    flower_image_button_.setButtonText("Flowerboy");
+    flower_image_button_.setToggleState(true, juce::NotificationType::dontSendNotification);
+    flower_image_button_.setClickingTogglesState(true);
 
-    ImageButton.setColour(juce::TextButton::ColourIds::buttonOnColourId, juce::Colours::orangered);
-    ImageButton.setColour(juce::TextButton::ColourIds::buttonColourId, juce::Colour(53,124,241));
+    igor_image_button_.setButtonText("Igor");
+    igor_image_button_.setToggleState(true, juce::NotificationType::dontSendNotification);
+    igor_image_button_.setClickingTogglesState(true);
+
+    chrome_image_button_.setButtonText("Chroma");
+    chrome_image_button_.setToggleState(true, juce::NotificationType::dontSendNotification);
+    chrome_image_button_.setClickingTogglesState(true);
+
+    CMIYGL_image_button_.setButtonText("CMIYGL");
+    CMIYGL_image_button_.setToggleState(true, juce::NotificationType::dontSendNotification);
+    CMIYGL_image_button_.setClickingTogglesState(true);
+
+
+
+
+    flower_image_button_.setColour(juce::TextButton::ColourIds::buttonOnColourId, juce::Colours::orangered);
+    flower_image_button_.setColour(juce::TextButton::ColourIds::buttonColourId, juce::Colour(53,124,241));
+
+    igor_image_button_.setColour(juce::TextButton::ColourIds::buttonOnColourId, juce::Colours::deeppink);
+    igor_image_button_.setColour(juce::TextButton::ColourIds::buttonColourId, juce::Colour(53,124,241));
+
+    chrome_image_button_.setColour(juce::TextButton::ColourIds::buttonOnColourId, juce::Colour(0, 177, 64));
+    chrome_image_button_.setColour(juce::TextButton::ColourIds::buttonColourId, juce::Colour(53,124,241));
+
+    CMIYGL_image_button_.setColour(juce::TextButton::ColourIds::buttonOnColourId, juce::Colours::yellowgreen);
+    CMIYGL_image_button_.setColour(juce::TextButton::ColourIds::buttonColourId, juce::Colour(53,124,241));
+
+
+
+
     volume_slider.setColour(juce::Slider::textBoxOutlineColourId, juce::Colour(255,255,255) );
     volume_slider.setTextValueSuffix("");
 
-    ImageButton.onClick=[this]() {
+    flower_image_button_.onClick=[this]() {
       //change the state of the button when clicked
 
-        const bool isPlaying = ImageButton.getToggleState();
-        ImageButton.setButtonText(isPlaying ? "FlowerBoy" : "Wolf");
+        const bool isFlower = flower_image_button_.getToggleState();
+        const bool isIgor = igor_image_button_.getToggleState();
+        if (isFlower == true) {
+            flower_image_button_.setButtonText("Flowerboy");
+            igor_image_button_.setVisible(true);
+            chrome_image_button_.setVisible(true);
+            CMIYGL_image_button_.setVisible(true);
+
+
+        }else {
+            flower_image_button_.setButtonText("Wolf (Default)");
+            igor_image_button_.setVisible(false);
+            chrome_image_button_.setVisible(false);
+            CMIYGL_image_button_.setVisible(false);
+
+        }
+
+
     };
+
+    igor_image_button_.onClick=[this]() {
+        //change the state of the button when clicked
+
+        const bool isFlower = flower_image_button_.getToggleState();
+        const bool isIgor = igor_image_button_.getToggleState();
+        if (isIgor == true) {
+            igor_image_button_.setButtonText("Igor");
+            chrome_image_button_.setVisible(true);
+            CMIYGL_image_button_.setVisible(true);
+            flower_image_button_.setVisible(true);
+
+        }else {
+            igor_image_button_.setButtonText("Wolf (Default)");
+            chrome_image_button_.setVisible(false);
+            CMIYGL_image_button_.setVisible(false);
+            flower_image_button_.setVisible(false);
+
+        }
+
+
+    };
+
+    chrome_image_button_.onClick=[this]() {
+        //change the state of the button when clicked
+
+
+        const bool isChrome = chrome_image_button_.getToggleState();
+        if (isChrome == true) {
+            chrome_image_button_.setButtonText("Chroma");
+            igor_image_button_.setVisible(true);
+            CMIYGL_image_button_.setVisible(true);
+            flower_image_button_.setVisible(true);
+        }else {
+            chrome_image_button_.setButtonText("Wolf (Default)");
+            igor_image_button_.setVisible(false);
+            CMIYGL_image_button_.setVisible(false);
+            flower_image_button_.setVisible(false);
+
+        }
+
+
+    };
+
+    CMIYGL_image_button_.onClick=[this]() {
+        //change the state of the button when clicked
+
+        const bool isCMIYGL = CMIYGL_image_button_.getToggleState();
+        if (isCMIYGL == true) {
+            CMIYGL_image_button_.setButtonText("CMIYGL");
+            igor_image_button_.setVisible(true);
+            chrome_image_button_.setVisible(true);
+            flower_image_button_.setVisible(true);
+
+        }else {
+            CMIYGL_image_button_.setButtonText("Wolf (Default)");
+            igor_image_button_.setVisible(false);
+            chrome_image_button_.setVisible(false);
+            flower_image_button_.setVisible(false);
+
+
+        }
+
+
+    };
+
+
+
+
 
     volume_slider.setColour(3,juce::Colours::red);
     background.toBack();
@@ -145,10 +262,16 @@ void AudioPluginAudioProcessorEditor::resized()
     drive_Slider.setTextBoxStyle(juce::Slider::TextEntryBoxPosition::NoTextBox,
 FALSE, 80,50);
 
-    ImageButton.setBounds(getWidth() / 2 - 50, 550, 100, 20);
+    flower_image_button_.setBounds(301, 550, 100, 20);
 
-   // EightbitDriveText.setBounds(width/2.5, static_cast<int>(height/3.3), 250, 250);
-   // EightbitVolumeText.setBounds(-20, static_cast<int>(height/3.3), 250, 250);
+    igor_image_button_.setBounds(201, 550, 100, 20);
+
+    chrome_image_button_.setBounds(101, 550, 100, 20);
+
+    CMIYGL_image_button_.setBounds(1, 550, 100, 20);
+
+
+
     VolumeLabel.setBounds(width/2, height/2, 150, 20);
     DriveLabel.setBounds(width/16, height/2, 150, 20);
 
@@ -165,4 +288,3 @@ void TimedComponent::timerCallback()
 
 
 }
-

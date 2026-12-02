@@ -22,10 +22,7 @@ float Saturation::processSample(float inputSample) {
 
 
 
-// void Saturation::setDrive(float newDrive) {
-//     drive = newDrive;
-//     gain = 1.0f / std::tanh(drive);
-// }
+
 
 void Saturation::testprocess(juce::AudioBuffer<float> &buffer) {
     const auto numChannels = buffer.getNumChannels();

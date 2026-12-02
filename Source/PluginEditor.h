@@ -100,16 +100,33 @@ private:
     Background background;
     SatText EightbitSatText;
     WolfText EightbitWolfText;
-    juce::TextButton ImageButton;
+    juce::TextButton flower_image_button_;
+    juce::TextButton igor_image_button_;
+    juce::TextButton chrome_image_button_;
+    juce::TextButton CMIYGL_image_button_;
+
     juce::Label VolumeLabel{"VolumeLabel", "Drive"};
     juce::Label DriveLabel{"gainLabel", "Volume"};
     juce::Label companyLabel{"companyLabel", "Krisp Sounds"};
 
 
     void timerCallback() override {
-        bool highdrive = (ImageButton.getToggleState() == FALSE);
-        square.Imagestate(highdrive);
-        background.BackgroundState(highdrive);
+        bool flower_toggle = (flower_image_button_.getToggleState() == FALSE);
+        bool igor_toggle = (igor_image_button_.getToggleState() == FALSE);
+        bool chrome_toggle = (chrome_image_button_.getToggleState() == FALSE);
+        bool CMIYGL_toggle = (CMIYGL_image_button_.getToggleState() == FALSE);
+
+        square.flower_imagestate(flower_toggle);
+        square.igor_imagestate(igor_toggle);
+        square.chrome_imagestate(chrome_toggle);
+        square.CMIYGL_imagestate(CMIYGL_toggle);
+
+
+
+        background.flower_state_background_state(flower_toggle);
+        background.igor_state_background_state(igor_toggle);
+        background.chrome_state_background_state(chrome_toggle);
+        background.CMIYGL_state_background_state(CMIYGL_toggle);
 
 
 
@@ -137,5 +154,3 @@ class TimedComponent : public juce::Component, public juce::Timer
     ~TimedComponent() override;
     void timerCallback() override;
 };
-
-
