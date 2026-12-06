@@ -16,7 +16,7 @@ The biggest challenge that I had to face was customizing the look of the knobs, 
 Through completing this project, I not only learned my way around the juce framework but also how audio is processed. I learned that audio process in the juce framework is given priority and thus adding a mutex lock for multithreading disrupts the logical flow. I heard with crackles and pops when I tried to add a wait mechanic to the audio process. Because audio is continous, it must not be interupted by another processs and thus be given priority.
 
 ## Demo Video:
-[WolfSat Demo.mov](../../Movies/WolfSat%20Demo.mov)
+https://youtu.be/uhHrXovwOZA
 
 ## Whats Next 🎛️:
 I would like to add all the rest of the albums covers to the background logic for ui changes. pertaining to audio changes, I would like to create a dry/wet slider that doesn't kill the audio input entirely but effects the plugin itself. Lastly, I would like to add a feature that will allow the user to adjust which frequency range will get hit with the saturation the most.
