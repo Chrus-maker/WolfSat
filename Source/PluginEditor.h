@@ -57,6 +57,38 @@ public:
 
 };
 
+class ButtonLookAndFeel : public juce::LookAndFeel_V4 {
+public:
+    void drawButtonBackground(juce::Graphics& g, juce::Button& button, const juce::Colour &backgroundColour,
+        bool shouldDrawButtonAsHighlighted, bool shouldDrawButtonAsDown) override {
+
+        auto buttonArea = button.getLocalBounds();
+        g.setColour(backgroundColour);
+        g.fillRect(buttonArea);
+
+
+
+    }
+    };
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
 class SatText : public juce::Component {

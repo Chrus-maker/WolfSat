@@ -49,6 +49,8 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
 
     volume_slider.setLookAndFeel(&otherLookAndFeel);
     drive_Slider.setLookAndFeel(&otherLookAndFeel);
+    flower_image_button_.setLookAndFeel(&otherLookAndFeel);
+
 
     getLookAndFeel().setColour(juce::Slider::thumbColourId, juce::Colours::purple);
     getLookAndFeel().setColour(juce::Slider::rotarySliderOutlineColourId, juce::Colours::teal);
@@ -141,6 +143,7 @@ AudioPluginAudioProcessorEditor::AudioPluginAudioProcessorEditor (AudioPluginAud
 
 
     };
+
 
     igor_image_button_.onClick=[this]() {
         //change the state of the button when clicked
